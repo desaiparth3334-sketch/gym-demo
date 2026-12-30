@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default theme RGB channels — overridden dynamically from src/config/siteConfig.js */
+  --color-bg-primary: 9 9 9;         /* #090909 */
+  --color-bg-secondary: 20 20 20;    /* #141414 */
+  --color-bg-elevated: 28 28 28;     /* #1C1C1C */
+  --color-accent: 230 57 70;         /* #E63946 */
+  --color-accent-dark: 196 42 54;    /* #C42A36 */
+  --color-text-primary: 255 255 255; /* #FFFFFF */
+  --color-text-secondary: 161 161 170; /* #A1A1AA */
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--color-bg-primary));
+    color: rgb(var(--color-text-primary));
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Barlow Condensed', Impact, sans-serif;
+    letter-spacing: 0.015em;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090909;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--color-accent));
+  }
+}
+
+@layer components {
+  .container-luxury {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .hairline-border {
+    @apply border border-white/10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-accent;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-[1px] w-8 bg-accent;
+  }
+
+  .display-xl {
+    @apply font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[5.5rem];
+  }
+
+  .display-lg {
+    @apply font-display text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl;
+  }
+
+  .display-md {
+    @apply font-display text-2xl font-bold uppercase leading-tight tracking-wide text-white sm:text-3xl;
+  }
+}
+
+/* Subtle diagonal accent hairline used on featured labels */
+.diagonal-rule {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+/* Ensure crisp aspect images */
+.img-cover {
+  @apply h-full w-full object-cover object-center;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
